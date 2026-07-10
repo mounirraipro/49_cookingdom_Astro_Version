@@ -1,0 +1,230 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { articles } from "@/data/articles";
+import { externalGames } from "@/data/externalGames";
+import { siteConfig } from "@/data/siteConfig";
+
+const recentPosts = articles.slice(0, 3);
+const homeBentoGames = externalGames.slice(0, 8).map((game) => ({
+  href: "/games/" + game.slug + "/",
+  title: game.title,
+  shortTitle: game.shortTitle,
+  category: game.category,
+  thumbnail: game.thumbnail,
+  accentClass: game.accentClass,
+}));
+const homeBentoLeft = homeBentoGames.slice(0, 4);
+const homeBentoRight = homeBentoGames.slice(4, 8);
+
+const faqItems = [
+  ["What is Cookingdom?", "Cookingdom is a free browser cooking game site built around a Playgama restaurant cooking game and related Playgama cooking titles."],
+  ["Can I play Cookingdom for free?", "Yes. Open the play page or home iframe and start in the browser with no app install or account requirement."],
+  ["What kind of game is it?", "Cookingdom focuses on restaurant orders, kitchen timing, food preparation, customer service, and upgrade choices."],
+  ["Are the related games real Playgama games?", "Yes. The surrounding cards link to real Playgama cooking, bakery, food-truck, and restaurant games."],
+];
+
+const homeStructuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    name: siteConfig.name,
+    alternateName: ["Cookingdom Online", "Cookingdom Game"],
+    url: siteConfig.siteUrl + "/",
+    image: new URL(siteConfig.defaultOgImage, siteConfig.siteUrl).href,
+    description: siteConfig.description,
+    applicationCategory: "Game",
+    gamePlatform: ["Web browser", "Desktop", "Mobile", "Tablet"],
+    genre: ["Cooking", "Restaurant", "Time management", "Simulation"],
+    operatingSystem: "Any modern browser",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.publisherName,
+      url: siteConfig.siteUrl,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  },
+];
+---
+
+<BaseLayout title={siteConfig.name} description={siteConfig.description} structuredData={homeStructuredData}>
+  <section class="hero-play">
+    <div class="home-game-lobby">
+      <div class="game-bento-grid game-bento-grid-side" aria-label="Related cooking games">
+        {homeBentoLeft.map((game, index) => (
+          <a class:list={["game-bento-card", game.accentClass, { "game-bento-card-featured": index === 0 }]} href={game.href}>
+            <img src={game.thumbnail} alt={game.title + " thumbnail"} width="640" height="360" loading="lazy" />
+            <div>
+              <span>{game.category}</span>
+              <strong>{game.shortTitle}</strong>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="hero-game">
+        <iframe src="/game/index.html" title="Play Cookingdom" loading="eager" allow="autoplay; fullscreen *" allowfullscreen></iframe>
+      </div>
+      <div class="game-bento-grid game-bento-grid-side" aria-label="More cooking games">
+        {homeBentoRight.map((game, index) => (
+          <a class:list={["game-bento-card", game.accentClass, { "game-bento-card-featured": index === 0 }]} href={game.href}>
+            <img src={game.thumbnail} alt={game.title + " thumbnail"} width="640" height="360" loading="lazy" />
+            <div>
+              <span>{game.category}</span>
+              <strong>{game.shortTitle}</strong>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="hero-copy">
+      <div class="hero-copy-main">
+        <p class="eyebrow">Instant cooking game</p>
+        <h1>Cookingdom Online</h1>
+        <p>Play Cookingdom free in your browser. Handle orders, cook dishes, serve customers, and invest in a smoother restaurant flow.</p>
+        <a class="text-link hero-note" href="/how-to-play/">Learn the kitchen loop</a>
+      </div>
+      <div class="hero-play-panel">
+        <div class="hero-panel-top">
+          <span>Playgama powered</span>
+          <strong>Start the restaurant rush.</strong>
+        </div>
+        <div class="hero-actions">
+          <a class="primary-action" href="/play/"><span class="play-triangle"></span>Play Full Screen</a>
+          <a class="secondary-action" href="/games/">More Cooking Games</a>
+        </div>
+        <dl class="stat-row">
+          <div><dt>Free</dt><dd>Browser play</dd></div>
+          <div><dt>{externalGames.length}</dt><dd>Related games</dd></div>
+          <div><dt>{articles.length}</dt><dd>Guides</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-search-intent">
+    <div class="home-section-head split-head">
+      <div>
+        <p class="eyebrow">Restaurant flow</p>
+        <h2>Cook, serve, upgrade, repeat.</h2>
+      </div>
+      <p>Cookingdom turns simple browser controls into a busy kitchen loop where priority and timing matter.</p>
+    </div>
+    <div class="process-strip">
+      <article><span>Order</span><h3>Read the queue</h3><p>Check customer requests and patience before committing to the next dish.</p></article>
+      <article><span>Cook</span><h3>Use each station</h3><p>Prepare food quickly while avoiding idle stations and wasted items.</p></article>
+      <article><span>Serve</span><h3>Protect patience</h3><p>Serve urgent customers first so the whole line stays under control.</p></article>
+      <article><span>Upgrade</span><h3>Fix bottlenecks</h3><p>Spend rewards on the station that slows the restaurant most often.</p></article>
+    </div>
+  </section>
+
+  <section class="home-section home-worlds">
+    <div class="home-section-head">
+      <p class="eyebrow">Related Playgama games</p>
+      <h3>More kitchens to run.</h3>
+      <p>Try cooking, bakery, food-truck, and restaurant games chosen for the same service rhythm.</p>
+    </div>
+    <div class="world-showcase">
+      <a class:list={["world-feature", externalGames[0].accentClass]} href={"/games/" + externalGames[0].slug + "/"}>
+        <img src={externalGames[0].thumbnail} alt={externalGames[0].title + " thumbnail"} width="640" height="360" loading="lazy" />
+        <div>
+          <span>{externalGames[0].category}</span>
+          <strong>{externalGames[0].title}</strong>
+          <small>Fast service and kitchen upgrades</small>
+        </div>
+      </a>
+      <div class="world-stack">
+        {externalGames.slice(1, 5).map((game) => (
+          <a class:list={["world-card", game.accentClass]} href={"/games/" + game.slug + "/"}>
+            <img src={game.thumbnail} alt={game.title + " thumbnail"} width="640" height="360" loading="lazy" />
+            <div>
+              <span>{game.category}</span>
+              <small>{game.shortTitle}</small>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-blog">
+    <div class="blog-editorial">
+      <div class="home-section-head">
+        <p class="eyebrow">From the blog</p>
+        <h3>Sharper kitchen decisions.</h3>
+        <p>Short reads for better order priority, upgrades, and browser game sessions.</p>
+        <a class="text-link" href="/blog/">Browse all articles</a>
+      </div>
+      <div class="blog-board">
+        <a class="editorial-card editorial-card-featured" href={"/blog/" + recentPosts[0].slug + "/"}>
+          <span>{recentPosts[0].category}</span>
+          <h3>{recentPosts[0].title}</h3>
+          <p>{recentPosts[0].description}</p>
+          <small>{recentPosts[0].readTime}</small>
+        </a>
+        <div class="article-rail">
+          {recentPosts.slice(1).map((post) => (
+            <a class="editorial-card editorial-card-row" href={"/blog/" + post.slug + "/"}>
+              <span>{post.category}</span>
+              <h3>{post.title}</h3>
+              <small>{post.readTime}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-faq">
+    <div class="faq-layout">
+      <div class="faq-cardlet">
+        <p class="eyebrow">FAQ</p>
+        <h3>Quick answers.</h3>
+        <p>Need the short version before playing?</p>
+      </div>
+      <div class="faq-list" data-faq-list>
+        {faqItems.map(([question, answer]) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-cta">
+    <div>
+      <p class="eyebrow">Ready?</p>
+      <h3>Open the kitchen and start serving.</h3>
+    </div>
+    <a class="primary-action" href="/play/"><span class="play-triangle"></span>Play Cookingdom</a>
+  </section>
+
+  <script is:inline>
+    (() => {
+      document.querySelectorAll("[data-faq-list]").forEach((list) => {
+        list.querySelectorAll("details").forEach((item) => {
+          item.addEventListener("toggle", () => {
+            if (!item.open) return;
+            list.querySelectorAll("details[open]").forEach((other) => {
+              if (other !== item) other.open = false;
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

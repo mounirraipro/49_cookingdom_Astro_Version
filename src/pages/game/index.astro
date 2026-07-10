@@ -1,0 +1,79 @@
+---
+import GoogleTags from "@/components/GoogleTags.astro";
+import { siteConfig } from "@/data/siteConfig";
+import { mainGame } from "@/data/externalGames";
+
+const gameUrl = mainGame.iframeUrl;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <GoogleTags placement="head" usePartytown={false} />
+    <title>Cookingdom Game Player - Free Online Cooking Game</title>
+    <meta name="description" content="Play Cookingdom in the browser with a Playgama cooking game iframe, restaurant orders, kitchen service, and upgrades." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href={siteConfig.siteUrl + "/game/"} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #17120c;
+      }
+
+      .seo-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .game-root {
+        width: 100vw;
+        height: 100vh;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at top left, rgba(249, 115, 22, 0.35), transparent 32%),
+          radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.24), transparent 28%),
+          #17120c;
+      }
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        background: #000;
+      }
+    </style>
+  </head>
+  <body>
+    <GoogleTags placement="body" />
+    <h1 class="seo-only">Cookingdom Game Player</h1>
+    <nav class="seo-only" aria-label="Game player links">
+      <a href="/play/">Play Cookingdom</a>
+      <a href="/how-to-play/">How To Play</a>
+      <a href="/games/">More Cooking Games</a>
+    </nav>
+    <section class="seo-only" aria-label="About the Cookingdom player">
+      <h2>Play Cookingdom in the browser</h2>
+      <p>Cookingdom embeds a Playgama cooking game where players prepare dishes, serve customers, earn rewards, and improve restaurant flow.</p>
+      <p>Final Playgama game URL: {gameUrl}</p>
+    </section>
+    <main class="game-root">
+      <iframe src={gameUrl} title="Cookingdom Playgama game" allow="autoplay; fullscreen *; gamepad; clipboard-read; clipboard-write" allowfullscreen loading="eager"></iframe>
+    </main>
+  </body>
+</html>
